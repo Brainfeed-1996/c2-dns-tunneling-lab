@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.dist/
+dist/
+build/
+*.egg-info/
+*.pcap
+data/*.jsonl
+!data/samples/*.jsonl

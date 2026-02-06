@@ -1,0 +1,2 @@
+{"ts":"2026-01-01T00:00:00+00:00","src_ip":"10.0.0.10","qname":"www.example.com","qtype":"A","rcode":"NOERROR","label_count":3,"max_label_len":7,"qname_len":15,"entropy":1.95}
+{"ts":"2026-01-01T00:00:01+00:00","src_ip":"10.0.0.10","qname":"api.github.com","qtype":"AAAA","rcode":"NOERROR","label_count":3,"max_label_len":6,"qname_len":14,"entropy":2.25}

@@ -1,0 +1,2 @@
+{"ts":"2026-01-01T00:00:00+00:00","src_ip":"10.0.3.77","qname":"k3m9v2c1n8z0p4a7s6d5f4g3h2j1k0l9m8n7.telemetry.edge.example","qtype":"TXT","rcode":"NXDOMAIN","label_count":4,"max_label_len":44,"qname_len":78,"entropy":4.35}
+{"ts":"2026-01-01T00:00:01+00:00","src_ip":"10.0.3.77","qname":"m8n7b6v5c4x3z2a1s0d9f8g7h6j5k4l3p2o1i0u9y8t7.metrics.edge.example","qtype":"TXT","rcode":"NXDOMAIN","label_count":4,"max_label_len":48,"qname_len":84,"entropy":4.48}
