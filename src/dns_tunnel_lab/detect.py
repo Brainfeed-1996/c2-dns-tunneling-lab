@@ -4,6 +4,8 @@ import json
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
+from .scoring import ScoringStrategy, HeuristicScoringStrategy
 
 
 @dataclass
@@ -20,23 +22,10 @@ class Aggregate:
             self.unique_qnames = set()
 
 
-def score(agg: Aggregate) -> float:
-    if agg.total == 0:
-        return 0.0
-    nxd_rate = agg.nxdomain / agg.total
-    uniq_rate = len(agg.unique_qnames) / agg.total
-
-    # Weighted heuristic score (0..100-ish)
-    s = 0.0
-    s += min(30.0, (agg.max_qname_len / 120.0) * 30.0)
-    s += min(20.0, (agg.max_label_len / 63.0) * 20.0)
-    s += min(25.0, (agg.max_entropy / 5.0) * 25.0)
-    s += min(15.0, nxd_rate * 40.0)
-    s += min(15.0, uniq_rate * 30.0)
-    return s
-
-
-def detect(infile: Path) -> dict:
+def detect(infile: Path, strategy: Optional[ScoringStrategy] = None) -> dict:
+    if strategy is None:
+        strategy = HeuristicScoringStrategy()
+        
     by_src: dict[str, Aggregate] = defaultdict(Aggregate)
 
     with infile.open("r", encoding="utf-8") as f:
@@ -59,7 +48,7 @@ def detect(infile: Path) -> dict:
             "max_qname_len": agg.max_qname_len,
             "max_label_len": agg.max_label_len,
             "max_entropy": agg.max_entropy,
-            "score": score(agg),
+            "score": strategy.calculate(agg),
         }
         for src, agg in by_src.items()
     }
